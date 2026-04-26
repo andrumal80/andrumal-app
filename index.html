@@ -1,0 +1,1211 @@
+<!DOCTYPE html>  
+<html lang="es">  
+<head>  
+<meta name="theme-color" content="#101018">
+<meta name="msapplication-navbutton-color" content="#101018">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta charset="UTF-8">  
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">  
+    <title>StreamVault Pro - Dashboard Premium</title>  
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons+Round" rel="stylesheet">  
+    <style>  
+.filtros-vencimientos{  
+  
+display:flex;  
+flex-direction:column;  
+gap:12px;  
+margin-bottom:20px;  
+  
+}  
+  
+.input-fecha,  
+.input-buscador{  
+  
+width:100%;  
+padding:12px;  
+border-radius:12px;  
+border:none;  
+background:#1e1e2f;  
+color:white;  
+font-size:14px;  
+  
+}  
+        /* ==============================  
+           ESTILOS (CSS) - DISEÑO PREMIUM ORIGINAL PRESERVADO AL 100%  
+           ============================== */  
+        :root {  
+            --bg-body: #101018;   
+            --bg-sidebar: #161623;  
+            --bg-card: #1d1d2e;   
+            --accent-purple: #7a5cff;   
+            --accent-purple-dim: rgba(122, 92, 255, 0.1);  
+            --text-main: #ffffff;  
+            --text-dim: #a1a1b5;  
+            --danger: #ff5c5c;  
+            --success: #3be099;  
+            --warning: #ffeb3b;  
+            --orange: #ff9800;  
+            --font-family: 'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;  
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);  
+        }  
+  
+        * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }  
+  
+        body {  
+            background-color: var(--bg-body);  
+            color: var(--text-main);  
+            font-family: var(--font-family);  
+            overflow-x: hidden;  
+            display: flex;  
+            height: 100vh;  
+        }  
+  
+        h1, h2, h3 { font-weight: 700; letter-spacing: -0.5px; }  
+        .material-icons-round { vertical-align: middle; }  
+  
+        .sidebar {  
+            width: 260px;  
+            background-color: var(--bg-sidebar);  
+            height: 100vh;  
+            padding: 30px 20px;  
+            display: flex;  
+            flex-direction: column;  
+            border-right: 1px solid rgba(255,255,255,0.05);  
+            z-index: 100;  
+        }  
+  
+        .logo-area { display: flex; align-items: center; gap: 12px; margin-bottom: 50px; }  
+        .logo-img { width: 35px; height: 35px; background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%); border-radius: 10px; }  
+        .logo-text { font-size: 20px; color: var(--text-main); }  
+        .nav-list { list-style: none; display: flex; flex-direction: column; gap: 8px; flex-grow: 1; }  
+  
+        .nav-item {  
+            display: flex;  
+            align-items: center; gap: 15px; padding: 14px 18px; cursor: pointer;  
+            border-radius: 12px; color: var(--text-dim); font-weight: 500; transition: var(--transition);  
+        }  
+  
+        .nav-item:hover { background-color: rgba(255,255,255,0.03); color: var(--text-main); }  
+        .nav-item.active { background-color: var(--accent-purple-dim); color: var(--accent-purple); }  
+  
+        .logout-area {  
+            border-top: 1px solid rgba(255,255,255,0.05);  
+            padding-top: 20px;  
+            color: var(--danger);  
+        }  
+  
+        .main-content {  
+            flex-grow: 1;  
+            padding: 40px;  
+            overflow-y: auto;  
+            position: relative;  
+        }  
+  
+        .content-header {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+}
+
+h1, h2 {
+    text-align: center;
+}
+
+.user-avatar {
+    position: absolute;
+    right: 0;
+}  
+  
+        .user-info-pala { display: flex; align-items: center; gap: 15px; }  
+        .user-avatar { width: 40px; height: 40px; border-radius: 50%; background-color: var(--bg-card); display: grid; place-items: center; color: var(--text-dim); }  
+  
+        .tab-content { display: none; opacity: 0; transform: translateY(10px); transition: var(--transition); }  
+        .tab-content.active { display: block; opacity: 1; transform: translateY(0); }  
+  
+        .stats-grid {  
+            display: grid;  
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));  
+            gap: 20px;  
+            margin-bottom: 40px;  
+        }  
+  
+        .stat-card {  
+            background-color: var(--bg-card);  
+            padding: 25px;  
+            border-radius: 20px;  
+            display: flex;  
+            flex-direction: column;  
+            gap: 10px;  
+            border: 1px solid rgba(255,255,255,0.03);  
+            transition: var(--transition);  
+        }  
+        .stat-card:hover { transform: translateY(-3px); box-shadow: 0 10px 20px rgba(0,0,0,0.2); }  
+  
+        .stat-header { display: flex; justify-content: space-between; color: var(--text-dim); font-size: 14px; }  
+        .stat-icon { font-size: 20px; color: var(--accent-purple); }  
+        .stat-value { font-size: 36px; color: var(--text-main); font-weight: 700; margin-top: 5px; }  
+  
+        .form-card {  
+            background-color: var(--bg-card);  
+            padding: 30px;  
+            border-radius: 20px;  
+            margin-bottom: 30px;  
+        }  
+  
+        .form-grid {  
+            display: grid;  
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));  
+            gap: 20px;  
+            margin-top: 20px;  
+        }  
+  
+        .input-group { display: flex; flex-direction: column; gap: 8px; }  
+        .input-group label { font-size: 13px; color: var(--text-dim); font-weight: 500; margin-left: 5px; }  
+  
+        input, select, textarea {  
+            background-color: #2a2a3d;   
+            border: 1px solid rgba(255,255,255,0.05);  
+            padding: 16px 18px;  
+            border-radius: 10px;  
+            color: var(--text-main);  
+            font-family: var(--font-family);  
+            font-size: 15px;  
+            transition: var(--transition);  
+        }  
+        input:focus, select:focus { outline: none; border-color: var(--accent-purple); box-shadow: 0 0 0 3px rgba(122, 92, 255, 0.15); }  
+  
+        .btn-primary {  
+            grid-column: 1 / -1;  
+            background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);  
+            color: white;  
+            padding: 16px;  
+            border: none;  
+            border-radius: 10px;  
+            font-weight: 600;  
+            font-size: 16px;  
+            cursor: pointer;  
+            display: flex;  
+            align-items: center;  
+            justify-content: center;  
+            gap: 10px;  
+            margin-top: 15px;  
+            transition: var(--transition);  
+        }  
+        .btn-primary:hover { opacity: 0.9; transform: scale(1.01); }  
+  
+        .platform-sections-container {  
+            display: flex;  
+            flex-direction: column;  
+            gap: 20px;  
+        }  
+  
+        .platform-block {  
+            background-color: var(--bg-card);  
+            border-radius: 15px;  
+            overflow: hidden;  
+            border: 1px solid rgba(255,255,255,0.03);  
+        }  
+  
+        .platform-header {  
+            padding: 18px 25px;  
+            background-color: rgba(255,255,255,0.01);  
+            display: flex;  
+            justify-content: space-between;  
+            align-items: center;  
+            cursor: pointer;  
+            border-bottom: 1px solid rgba(255,255,255,0.03);  
+        }  
+  
+        .platform-title {  
+            display: flex;  
+            align-items: center; gap: 15px; font-size: 16px; font-weight: 600;  
+        }  
+  
+        .platform-icon { width: 30px; height: 30px; border-radius: 8px; display: grid; place-items: center; color: white; font-weight: 700; font-size: 14px; }  
+          
+        .icon-netflix { background-color: #E50914; }  
+        .icon-disney { background-color: #0063E5; }  
+        .icon-hbo { background: radial-gradient(circle at 30% 30%, #4facfe, #6a11cb); }  
+        .icon-prime { background-color: #00A8E1; }  
+        .icon-custom { background-color: #3a3a4d; }  
+  
+        .platform-accounts-list {  
+            padding: 15px;  
+            display: grid;  
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));  
+            gap: 15px;  
+            display: none;   
+        }  
+        .platform-accounts-list.open { display: grid; }  
+  
+        .account-card {  
+            background-color: #232336;  
+            padding: 20px;  
+            border-radius: 12px;  
+            border: 1px solid rgba(255,255,255,0.03);  
+            display: flex;  
+            flex-direction: column; gap: 10px;  
+        }  
+  
+        .acc-info-row { display: flex; justify-content: space-between; align-items: center; font-size: 14px; }  
+        .acc-label { color: var(--text-dim); }  
+        .acc-value { color: var(--text-main); font-weight: 500; font-family: monospace; }  
+          
+        .acc-actions {  
+            margin-top: 15px;  
+            display: grid;  
+            grid-template-columns: 1fr 1fr;  
+            gap: 10px;  
+        }  
+          
+        .btn-sm { padding: 10px; border-radius: 8px; border: none; font-weight: 600; font-size: 13px; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 7px; transition: var(--transition); }  
+        .btn-sm-sell { background-color: rgba(59, 224, 153, 0.1); color: var(--success); }  
+        .btn-sm-edit { background-color: rgba(255,255,255,0.05); color: var(--text-dim); }  
+        .btn-sm-renew { background-color: rgba(122, 92, 255, 0.1); color: var(--accent-purple); }  
+  
+        .search-area { display: flex; gap: 15px; margin-bottom: 25px; }  
+        .search-wrapper { position: relative; flex-grow: 1; }  
+        .search-wrapper .material-icons-round { position: absolute; left: 18px; top: 50%; transform: translateY(-50%); color: var(--text-dim); font-size: 20px; }  
+        #buscador { padding-left: 50px; width: 100%; }  
+  
+        .table-card {  
+            background-color: var(--bg-card);  
+            border-radius: 20px;  
+            padding: 10px;  
+            overflow-x: auto;  
+            border: 1px solid rgba(255,255,255,0.03);  
+        }  
+  
+        table { width: 100%; border-collapse: collapse; min-width: 1200px; }  
+        th { text-align: left; padding: 20px; color: var(--text-dim); font-weight: 500; font-size: 14px; border-bottom: 1px solid rgba(255,255,255,0.05); }  
+        td { padding: 18px 20px; border-bottom: 1px solid rgba(255,255,255,0.03); font-size: 14px; }  
+          
+        tr:last-child td { border-bottom: none; }  
+        tr:hover td { background-color: rgba(255,255,255,0.01); }  
+  
+        .status-badge { padding: 6px 12px; border-radius: 20px; font-size: 11px; font-weight: 600; text-transform: uppercase; }  
+        .status-badge.active { background-color: rgba(59, 224, 153, 0.1); color: var(--success); }  
+        .status-badge.expiring { background-color: rgba(255, 235, 59, 0.1); color: var(--warning); }  
+        .status-badge.today { background-color: rgba(255, 152, 0, 0.1); color: var(--orange); }  
+        .status-badge.expired { background-color: rgba(255, 92, 92, 0.1); color: var(--danger); }  
+  
+        .bottom-nav {  
+            position: fixed;  
+            bottom: 0;  
+            left: 0;  
+            width: 100%;  
+            background-color: var(--bg-sidebar);  
+            display: none;  
+            grid-template-columns: repeat(5, 1fr);
+            padding: 10px 0;  
+            border-top: 1px solid rgba(255,255,255,0.05);  
+            z-index: 200;  
+        }  
+  
+        .bottom-nav-item {  
+            display: flex;  
+            flex-direction: column;  
+            align-items: center;  
+            justify-content: center;  
+            color: var(--text-dim);  
+            gap: 5px;  
+            cursor: pointer;  
+            transition: var(--transition);  
+        }  
+  
+        .bottom-nav-item .material-icons-round { font-size: 24px; }  
+        .bottom-nav-item .nav-label { font-size: 11px; font-weight: 500; }  
+  
+        .bottom-nav-item.active { color: var(--accent-purple); }  
+  
+        .modal {  
+            position: fixed;  
+            top: 0; left: 0; width: 100%; height: 100%;  
+            background-color: rgba(0,0,0,0.7);  
+            display: none;  
+            align-items: center;  
+            justify-content: center;  
+            z-index: 1000;  
+            backdrop-filter: blur(5px);  
+        }  
+  
+        .modal.open { display: flex; }  
+  
+        .modal-content {  
+            background-color: var(--bg-card);  
+            padding: 30px;  
+            border-radius: 20px;  
+            width: 90%;  
+            max-width: 500px;  
+            border: 1px solid rgba(255,255,255,0.05);  
+            animation: modalSlideUp 0.3s cubic-bezier(0.4, 0, 0.2, 1);  
+        }  
+  
+        @keyframes modalSlideUp { from { transform: translateY(30px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }  
+  
+        .modal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }  
+        .close-modal { pointer-events: auto; cursor: pointer; color: var(--text-dim); }  
+  
+        @media (max-width: 768px) {  
+            .sidebar { display: none; }   
+            .main-content { margin-left: 0; padding: 20px; padding-bottom: 90px; }   
+            .bottom-nav { display: grid; }   
+            .content-header h1 { font-size: 24px; }  
+            .user-info-pala .logo-area { display: flex; margin-bottom: 0; }   
+            .user-info-pala .user-avatar, .user-info-pala .logo-area + h1 { display: none; }  
+            .content-header h1 { display: block !important; }  
+            .stats-grid { grid-template-columns: 1fr; }  
+            .acc-actions { grid-template-columns: 1fr; }   
+            .platform-accounts-list { grid-template-columns: 1fr; }  
+            .form-grid { grid-template-columns: 1fr; }  
+        }  
+    </style>  
+</head>  
+<body class="dark-mode">  
+  
+    <nav class="sidebar">  
+        <div class="logo-area"><div class="logo-img"></div><span class="logo-text">Andrumal streaming</span></div>  
+        <ul class="nav-list">  
+            <li class="nav-item active" onclick="showSection('inicio', event)"><span class="material-icons-round">dashboard</span> Inicio</li>  
+            <li class="nav-item" onclick="showSection('crear', event)"><span class="material-icons-round">add_circle</span> Crear Producto</li>  
+            <li class="nav-item" onclick="showSection('base-datos', event)"><span class="material-icons-round">storage</span> Base de Datos</li>  
+            <li class="nav-item" onclick="showSection('recordatorios', event)"><span class="material-icons-round">notifications_active</span> Vencimientos</li>  
+<li class="nav-item" onclick="showSection('nube', event)">  
+<span class="material-icons-round">cloud_sync</span>  
+Nube Maestra  
+</li>  
+        </ul>  
+    </nav>  
+  
+    <nav class="bottom-nav">  
+        <div class="bottom-nav-item active" onclick="showSection('inicio', event)"><span class="material-icons-round">dashboard</span><span class="nav-label">Inicio</span></div>  
+        <div class="bottom-nav-item" onclick="showSection('crear', event)"><span class="material-icons-round">add_circle</span><span class="nav-label">Crear</span></div>  
+        <div class="bottom-nav-item" onclick="showSection('base-datos', event)"><span class="material-icons-round">storage</span><span class="nav-label">Base Datos</span></div>  
+        <div class="bottom-nav-item" onclick="showSection('recordatorios', event)"><span class="material-icons-round">event_repeat</span><span class="nav-label">Vence</span></div>  
+<div class="bottom-nav-item"  
+onclick="showSection('nube', event)">  
+<span class="material-icons-round">cloud_sync</span>  
+<span class="nav-label">Nube</span>  
+</div>  
+    </nav>  
+  
+    <main class="main-content">  
+        <div class="content-header">  
+            <h1>Panel de Control</h1>  
+            <div class="user-avatar"><span class="material-icons-round">person</span></div>  
+        </div>  
+  
+        <section id="inicio" class="tab-content active">  
+            <div class="stats-grid">  
+                <div class="stat-card">  
+                    <div class="stat-header"><span>Vendidas (Mes)</span> <span class="material-icons-round stat-icon">trending_up</span></div>  
+                    <div class="stat-value" id="stat-vendidas">0</div>  
+                </div>  
+                <div class="stat-card">  
+                    <div class="stat-header"><span>Cuentas Disponibles</span> <span class="material-icons-round stat-icon" style="color:var(--success);">inventory_2</span></div>  
+                    <div class="stat-value" id="stat-disponibles" style="color:var(--success);">0</div>  
+                </div>  
+                <div class="stat-card">  
+                    <div class="stat-header"><span>Cuentas Vencidas</span> <span class="material-icons-round stat-icon" style="color:var(--danger);">error_outline</span></div>  
+                    <div class="stat-value" id="stat-vencidas" style="color:var(--danger);">0</div>  
+                </div>  
+            </div>  
+        </section>  
+  
+        <section id="crear" class="tab-content">  
+            <h2>Subir Nueva Cuenta</h2>  
+            <div class="form-card">  
+                <form id="form-crear-cuenta">  
+                    <div class="form-grid">  
+                        <div class="input-group">  
+                            <label>Tipo de Cuenta</label>  
+                            <select id="tipoCuenta" required onchange="checkManualPlat(this)">  
+                                <option value="" disabled selected>Plataforma</option>  
+                                <option value="Netflix">Netflix</option>  
+                                <option value="Disney Plus">Disney Plus</option>  
+                                <option value="Disney Plus con deportes">Disney Plus con deportes</option>  
+                                <option value="HBO Max">HBO Max</option>  
+                                <option value="Prime Video">Prime Video</option>  
+                                <option value="Paramount">Paramount</option>  
+                                <option value="Vix">Vix</option>  
+                                <option value="Crunchyroll">Crunchyroll</option>  
+                                <option value="Plex">Plex</option>  
+                                <option value="Youtube">Youtube</option>  
+                                <option value="Google nube">Google nube</option>  
+                                <option value="Spotify">Spotify</option>  
+                                <option value="MEGA TV">MEGA TV</option>  
+                                <option value="IPTV">IPTV</option>  
+                                <option value="Jellyfin">Jellyfin</option>  
+                                <option value="Apple TV">Apple TV</option>  
+                                <option value="Emby">Emby</option>  
+                                <option value="Deezer">Deezer</option>  
+                                <option value="OTRA (Manual)">--- OTRA ---</option>  
+                            </select>  
+                        </div>  
+                        <div class="input-group" id="manualPlatGroup" style="display:none;">  
+                            <label>Nombre de la Nueva Plataforma</label>  
+                            <input type="text" id="manualPlatName" placeholder="Escribe el nombre...">  
+                        </div>  
+                        <div class="input-group"><label>Correo Electrónico</label><input type="email" id="correoCuenta" placeholder="ejemplo@correo.com" required></div>  
+                        <div class="input-group"><label>Contraseña</label><input type="text" id="passCuenta" placeholder="********" required></div>  
+                        <div class="input-group"><label>Nombre de Pantalla</label><input type="text" id="perfilCuenta" placeholder="Perfil 1"></div>  
+                        <div class="input-group"><label>PIN de Pantalla</label><input type="number" id="pinCuenta" placeholder="1234"></div>  
+                    </div>  
+                    <button type="submit" class="btn-primary"><span class="material-icons-round">cloud_upload</span> Subir a Inventario</button>  
+                </form>  
+            </div>  
+            <h2 style="margin-top: 30px; margin-bottom: 20px;">Cuentas Disponibles por Plataforma</h2>  
+            <div id="plataformas-inventario" class="platform-sections-container"></div>  
+        </section>  
+  
+        <section id="base-datos" class="tab-content">  
+            <h2>Base de Datos Global de Ventas</h2>  
+            <div class="search-area">  
+                <div class="search-wrapper">  
+                    <span class="material-icons-round">search</span>  
+                    <input type="text" id="buscador" placeholder="Busca por cliente, correo, PIN o plataforma..." onkeyup="buscarGlobal()">  
+                </div>  
+            </div>  
+            <div class="table-card">  
+                <table>  
+                   <thead>  
+<tr>  
+    <th>Plataforma</th>  
+    <th>Cliente</th>  
+    <th>Correo</th>  
+    <th>Perfil</th>  
+    <th>Contraseña</th>  
+    <th>PIN</th>  
+    <th>Inicio</th>  
+    <th>Corte</th>  
+    <th>Estado</th>   
+    <th>Días</th>  
+    <th>Acciones</th>  
+</tr>  
+</thead>
+                    <tbody id="tabla-ventas-body"></tbody>  
+                </table>  
+            </div>
+          </section>
+<section id="recordatorios" class="tab-content">
+     <h2>Gestión de Vencimientos</h2>  
+<div class="filtros-vencimientos">  
+  
+<input type="date"  
+id="filtroFecha"  
+onchange="filtrarPorFecha()"  
+class="input-fecha">  
+  
+<input type="text"  
+id="buscadorGeneral"  
+placeholder="Buscar cliente, correo, perfil, pin, servicio..."  
+onkeyup="buscarVencimientos()"  
+class="input-buscador">  
+  
+</div>  
+            <div id="lista-vencimientos" class="form-card" style="padding: 10px; margin-top: 20px;"></div>  
+        
+        </section>
+         <!-- CIERRA recordatorios -->
+
+<section id="nube" class="tab-content">
+
+<h2>☁️ NUBE MAESTRA</h2>
+
+<div class="form-card">
+
+<button onclick="generarPinSync()" class="btn-primary">
+Generar PIN de envío
+</button>
+
+<br><br>
+
+<input
+type="text"
+id="pinSyncInput"
+placeholder="Introduce PIN"
+style="width:100%;padding:15px;border-radius:10px;margin-top:10px;"
+>
+
+<br><br>
+
+<button onclick="recibirDatosSync()" class="btn-primary">
+Recibir datos con PIN
+</button>
+
+</div>
+
+</section>
+            
+    </main>  
+  
+    <div id="modal-venta" class="modal">  
+        <div class="modal-content">  
+            <div class="modal-header"><h3>Vender / Entregar</h3><span class="material-icons-round close-modal" onclick="cerrarModal('modal-venta')">close</span></div>  
+            <div class="input-group" style="margin-bottom: 15px;"><label>Nombre Cliente</label><input type="text" id="cliente-venta" placeholder="Juan Pérez"></div>  
+            <div class="input-group"><label>WhatsApp</label><input type="text" id="contacto-venta" placeholder="5512345678"></div>  
+            <button onclick="confirmarVenta()" class="btn-primary" style="background:var(--success);"><span class="material-icons-round">electric_bolt</span> Vender Ahora</button>  
+        </div>  
+    </div>  
+  
+    <div id="modal-editar" class="modal">  
+        <div class="modal-content">  
+            <div class="modal-header"><h3>Editar Datos</h3><span class="material-icons-round close-modal" onclick="cerrarModal('modal-editar')">close</span></div>  
+            <div class="form-grid" style="grid-template-columns: 1fr;">  
+                <input type="hidden" id="edit-id-global">  
+                <div class="input-group"><label>Correo</label><input type="email" id="edit-correo"></div>  
+                <div class="input-group"><label>Pass</label><input type="text" id="edit-pass"></div>  
+                <div class="input-group"><label>Pantalla</label><input type="text" id="edit-perfil"></div>  
+                <div class="input-group"><label>PIN</label><input type="number" id="edit-pin"></div> 
+                <div class="input-group">
+    <label>Fecha Inicio</label>
+    <input type="date" id="edit-inicio">
+</div>
+                <div class="input-group"><label>Fecha Corte</label><input type="date" id="edit-corte"></div>  
+            </div>  
+            <button onclick="guardarEdicionGlobal()" class="btn-primary">Guardar Cambios</button>  
+        </div>  
+    </div>  
+  <!-- 🔥 FIREBASE PRIMERO -->
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+
+<script>
+// 🔥 CONFIGURACIÓN FIREBASE
+const firebaseConfig = {
+  apiKey: "AIzaSy...",
+  authDomain: "andrumal-sync.firebaseapp.com",
+  projectId: "andrumal-sync",
+  storageBucket: "andrumal-sync.firebasestorage.app",
+  messagingSenderId: "1065257300079",
+  appId: "1:1065257300079:web:a9c2a62d7c2b988f839d9a"
+};
+
+firebase.initializeApp(firebaseConfig);
+const db = firebase.firestore();
+</script>
+
+    <script>  
+        let inventario = JSON.parse(localStorage.getItem('streamvault_inventario')) || [];  
+        let ventas = JSON.parse(localStorage.getItem('streamvault_ventas')) || [];  
+        let idx_cuenta_vender = null;  
+  
+        document.addEventListener('DOMContentLoaded', () => {  
+    actualizarUI();  
+    cargarInventarioPlataformas();
+
+    // 👇 AQUÍ VA
+    document.getElementById('edit-inicio')
+        .addEventListener('change', autoCalcularCorte);
+
+    document.getElementById('edit-corte')
+        .addEventListener('change', autoCalcularInicio);
+});  
+  
+        function checkManualPlat(select) {  
+            const group = document.getElementById('manualPlatGroup');  
+            group.style.display = (select.value === 'OTRA (Manual)') ? 'flex' : 'none';  
+        }  
+  
+        function formatFechaLarga(date) {  
+            const meses = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic'];  
+            return `${date.getDate()} ${meses[date.getMonth()]} ${date.getFullYear()}`;  
+        }  
+  
+        function showSection(sectionId, event) {  
+            document.querySelectorAll('.tab-content').forEach(s => s.classList.remove('active'));  
+            document.querySelectorAll('.nav-item, .bottom-nav-item').forEach(s => s.classList.remove('active'));  
+            document.getElementById(sectionId).classList.add('active');  
+            event.currentTarget.classList.add('active');  
+            if(sectionId === 'crear') cargarInventarioPlataformas();  
+            if(sectionId === 'base-datos') cargarTablaVentas();  
+            if(sectionId === 'recordatorios') cargarTablaVencimientos();  
+        }  
+  
+        document.getElementById('form-crear-cuenta').addEventListener('submit', function(e) {  
+            e.preventDefault();  
+            let plat = document.getElementById('tipoCuenta').value;  
+            if(plat === 'OTRA (Manual)') plat = document.getElementById('manualPlatName').value || 'Desconocida';  
+            const nueva = { id: Date.now(), tipo: plat, correo: document.getElementById('correoCuenta').value, pass: document.getElementById('passCuenta').value, perfil: document.getElementById('perfilCuenta').value || 'Perfil 1', pin: document.getElementById('pinCuenta').value || '0000' };  
+            inventario.push(nueva);  
+            localStorage.setItem('streamvault_inventario', JSON.stringify(inventario));  
+            this.reset();  
+            document.getElementById('manualPlatGroup').style.display = 'none';  
+            cargarInventarioPlataformas();  
+            actualizarUI();  
+        });  
+  
+        function cargarInventarioPlataformas() {  
+            const contenedor = document.getElementById('plataformas-inventario');  
+            contenedor.innerHTML = '';  
+            const plataformasConCuentas = [...new Set(inventario.map(c => c.tipo))];  
+            if(inventario.length === 0) { contenedor.innerHTML = '<p style="color:var(--text-dim); text-align:center;">No hay cuentas disponibles.</p>'; return; }  
+            plataformasConCuentas.forEach(plat => {  
+                const cuentasPlat = inventario.filter(c => c.tipo === plat);  
+                const blockId = plat.replace(/s+/g, '-').toLowerCase();  
+                contenedor.innerHTML += `<div class="platform-block"><div class="platform-header" onclick="togglePlatformBlock('${blockId}-list')"><div class="platform-title"><div class="platform-icon ${getIconClass(plat)}">${plat[0]}</div>${plat} (${cuentasPlat.length})</div><span class="material-icons-round">expand_more</span></div><div id="${blockId}-list" class="platform-accounts-list">${cuentasPlat.map(c => renderAccountCard(c)).join('')}</div></div>`;  
+            });  
+        }  
+  
+        function renderAccountCard(c) {  
+    const realIdx = inventario.findIndex(item => item.id === c.id);  
+    return `<div class="account-card">  
+  
+        <div class="acc-info-row">  
+            <span class="acc-label">Correo:</span>  
+            <span class="acc-value">${c.correo}</span>  
+        </div>  
+  
+        <div class="acc-info-row">  
+            <span class="acc-label">Pass:</span>  
+            <span class="acc-value">${c.pass}</span>  
+        </div>  
+  
+        <div class="acc-info-row">  
+            <span class="acc-label">Pantalla:</span>  
+            <span class="acc-value">${c.perfil}</span>  
+        </div>  
+  
+        <div class="acc-info-row">  
+            <span class="acc-label">PIN:</span>  
+            <span class="acc-value">${c.pin}</span>  
+        </div>  
+  
+        <div class="acc-actions">  
+            <button class="btn-sm btn-sm-edit" onclick="borrarInv(${realIdx})">  
+                <span class="material-icons-round">delete</span> Borrar  
+            </button>  
+  
+            <button class="btn-sm btn-sm-sell" onclick="abrirModalVenta(${realIdx})">  
+                <span class="material-icons-round">electric_bolt</span> Vender  
+            </button>  
+        </div>  
+  
+    </div>`;  
+}  
+  
+        function togglePlatformBlock(id) { document.getElementById(id).classList.toggle('open'); }  
+        function getIconClass(plat) {  
+            const p = plat.toLowerCase();  
+            if(p.includes('netflix')) return 'icon-netflix';  
+            if(p.includes('disney')) return 'icon-disney';  
+            if(p.includes('hbo')) return 'icon-hbo';  
+            if(p.includes('prime')) return 'icon-prime';  
+            return 'icon-custom';  
+        }  
+  
+        function abrirModalVenta(idx) { idx_cuenta_vender = idx; document.getElementById('modal-venta').classList.add('open'); }  
+        function cerrarModal(id) { document.getElementById(id).classList.remove('open'); }  
+  
+        function confirmarVenta() {  
+            const c_inv = inventario[idx_cuenta_vender];  
+            const cliente = document.getElementById('cliente-venta').value;  
+            if(!cliente) return alert('Nombre obligatorio');  
+            const hoy = new Date();  
+            const corte = new Date();  
+            corte.setDate(hoy.getDate() + 30);  
+            const venta = { 
+...c_inv,
+cliente,
+contacto: document.getElementById('contacto-venta').value,
+fecha_inicio: formatFechaLarga(hoy),
+fecha_inicio_timestamp: hoy.getTime(),
+fecha_corte: formatFechaLarga(corte),
+fecha_corte_timestamp: corte.getTime(),
+id_venta: Date.now()
+};  
+            ventas.push(venta);  
+            inventario.splice(idx_cuenta_vender, 1);  
+            localStorage.setItem('streamvault_inventario', JSON.stringify(inventario));  
+            localStorage.setItem('streamvault_ventas', JSON.stringify(ventas));  
+            cerrarModal('modal-venta');  
+            copiarTextoVenta(venta);  
+            cargarInventarioPlataformas();  
+            actualizarUI();  
+        }  
+  
+        function copiarTextoVenta(v) {  
+            const texto = `🔐 *DATOS DE TU CUENTA ${v.tipo.toUpperCase()}*
+📧 *Correo:* ${v.correo}
+🔑 *Clave:* ${v.pass}
+👤 *Pantalla:* ${v.perfil}
+📌 *PIN:* ${v.pin}
+
+🗓️ *Inicio de Servicio:* ${v.fecha_inicio}
+📅 *Fecha de Corte:* ${v.fecha_corte}
+
+⚠️ *INSTRUCCIONES IMPORTANTES Y REGLAS (GARANTÍA)*
+1. Ver solo en 1 dispositivo a la vez.
+2. No modificar ningún dato de la cuenta (correo, clave, perfiles, PIN).
+3. No ver en más de un dispositivo simultáneamente.
+❌ Incumplir estas reglas anula automáticamente la garantía sin derecho a reembolso.
+
+¡Disfruta tu servicio!`;  
+            navigator.clipboard.writeText(texto);  
+            alert("¡Datos copiados!");  
+        }  
+  
+        function cargarTablaVentas() {  
+            const body = document.getElementById('tabla-ventas-body');  
+            body.innerHTML = '';  
+            ventas.slice().reverse().forEach(v => {  
+                const est = calcularSemaforo(v.fecha_corte_timestamp);  
+                body.innerHTML += `<tr class="venta-row">  
+                    <td><div class="platform-title"><div class="platform-icon ${getIconClass(v.tipo)}" style="width:25px;height:25px;">${v.tipo[0]}</div>${v.tipo}</div></td>  
+                    <td>${v.cliente}</td>  
+                     <td>${v.correo}</td>
+<td>${v.perfil}</td>
+<td>${v.pass}</td>
+<td>${v.pin}</td> 
+                    <td>${v.fecha_inicio}</td>  
+                    <td>${v.fecha_corte}</td>  
+                    <td><span class="status-badge ${est.class}">${est.text}</span></td>  
+                    <td style="font-weight:700; text-align:center;">${est.dias} días</td>  
+                    <td>  
+                        <div style="display:flex; gap:5px; justify-content: flex-end;">  
+                            <button class="btn-sm" onclick="enviarWhatsappCobro(${v.id_venta})" title="WhatsApp" style="background:none; color:#7E69FF; padding:0; width:30px;">
+    <span class="material-icons-round">chat</span>
+</button>
+<button class="btn-sm" onclick="renovarCuenta(${v.id_venta})" title="Renovar" style="background:none; color:var(--accent-purple); padding:0; width:30px;"><span class="material-icons-round">autorenew</span></button>  
+                            <button class="btn-sm" onclick="copiarTextoVentaReciente(${v.id_venta})" title="Copiar" style="background:none; color:var(--accent-purple); padding:0; width:30px;"><span class="material-icons-round">content_copy</span></button>  
+                            <button class="btn-sm" onclick="abrirModalEditarGlobal(${v.id_venta})" title="Editar" style="background:none; color:var(--accent-purple); padding:0; width:30px;"><span class="material-icons-round">edit</span></button>  
+                            <button class="btn-sm" onclick="eliminarVenta(${v.id_venta})" title="Eliminar" style="background:none; color:var(--accent-purple); padding:0; width:30px;"><span class="material-icons-round">delete</span></button>  
+                        </div>  
+                    </td>  
+                </tr>`;  
+            });  
+        }  
+  
+        function calcularSemaforo(timestamp) {  
+            const hoy = new Date();  
+            hoy.setHours(0,0,0,0);  
+              
+            // CIRUGÍA LÁSER AQUÍ: Forzamos la interpretación local de la fecha  
+            const corte = new Date(timestamp);  
+            corte.setHours(0,0,0,0);  
+              
+            const diffTime = corte - hoy;  
+            const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));  
+              
+            if (diffDays < 0) return { text: "VENCIDA", class: "expired", dias: 0 };  
+            if (diffDays === 0) return { text: "VENCE HOY", class: "today", dias: 0 };  
+            if (diffDays <= 3) return { text: "PRÓXIMA", class: "expiring", dias: diffDays };  
+            return { text: "ACTIVA", class: "active", dias: diffDays };  
+        }  
+  
+        function renovarCuenta(idVenta) {  
+    const idx = ventas.findIndex(v => v.id_venta === Number(idVenta));  
+
+    if(idx === -1) {
+        alert("Error: no se encontró la venta");
+        return;
+    }
+
+    // 🔥 USAR LA FECHA ACTUAL O LA DE CORTE (LA MAYOR)
+    const hoy = new Date();
+    hoy.setHours(12,0,0,0);
+
+    let base = new Date(ventas[idx].fecha_corte_timestamp || hoy);
+
+    // si ya está vencida → usar hoy
+    if(base < hoy){
+        base = hoy;
+    }
+
+    const nuevaCorte = new Date(base);
+    nuevaCorte.setDate(nuevaCorte.getDate() + 30);
+    nuevaCorte.setHours(12,0,0,0);
+
+    // ✅ calcular inicio desde corte
+const nuevaInicio = new Date(nuevaCorte);
+nuevaInicio.setDate(nuevaInicio.getDate() - 30);
+nuevaInicio.setHours(12,0,0,0);
+
+ventas[idx].fecha_inicio_timestamp = nuevaInicio.getTime();
+ventas[idx].fecha_inicio = formatFechaLarga(nuevaInicio);
+
+    ventas[idx].fecha_corte_timestamp = nuevaCorte.getTime();
+    ventas[idx].fecha_corte = formatFechaLarga(nuevaCorte);
+
+    localStorage.setItem('streamvault_ventas', JSON.stringify(ventas));
+
+    cargarTablaVentas();
+    actualizarUI();
+
+    alert(`Cuenta renovada hasta: ${ventas[idx].fecha_corte}`);
+} 
+  
+        function eliminarVenta(idVenta) {  
+            const idx = ventas.findIndex(v => v.id_venta === idVenta);  
+            if(idx === -1) return;  
+            if(confirm(`¿Eliminar venta de ${ventas[idx].cliente}?`)) {  
+                ventas.splice(idx, 1); localStorage.setItem('streamvault_ventas', JSON.stringify(ventas));  
+                cargarTablaVentas(); actualizarUI();  
+            }  
+        }  
+  
+        function copiarTextoVentaReciente(idVenta) {  
+            const v = ventas.find(x => x.id_venta === idVenta);  
+            if(v) copiarTextoVenta(v);  
+        }  
+  
+        function buscarGlobal() {  
+            const term = document.getElementById('buscador').value.toLowerCase();  
+            document.querySelectorAll('.venta-row').forEach(f => f.style.display = f.innerText.toLowerCase().includes(term) ? '' : 'none');  
+        }  
+  
+        function abrirModalEditarGlobal(idVenta) {  
+            const v = ventas.find(x => x.id_venta === idVenta);  
+            document.getElementById('edit-id-global').value = v.id_venta;  
+            document.getElementById('edit-correo').value = v.correo;  
+            document.getElementById('edit-pass').value = v.pass;  
+            document.getElementById('edit-perfil').value = v.perfil;  
+            document.getElementById('edit-pin').value = v.pin;  
+              
+            // Convertir timestamp a formato YYYY-MM-DD para el input date  
+           if(v.fecha_inicio_timestamp){
+    const fechaInicio = new Date(v.fecha_inicio_timestamp);
+    const yyyyI = fechaInicio.getFullYear();
+    const mmI = String(fechaInicio.getMonth() + 1).padStart(2, '0');
+    const ddI = String(fechaInicio.getDate()).padStart(2, '0');
+    document.getElementById('edit-inicio').value = `${yyyyI}-${mmI}-${ddI}`;
+}   
+              
+            document.getElementById('modal-editar').classList.add('open');  
+        }  
+  
+        function guardarEdicionGlobal() {  
+            const id = parseInt(document.getElementById('edit-id-global').value);  
+            const idx = ventas.findIndex(v => v.id_venta === id);  
+            ventas[idx].correo = document.getElementById('edit-correo').value;  
+            ventas[idx].pass = document.getElementById('edit-pass').value;  
+            ventas[idx].perfil = document.getElementById('edit-perfil').value;  
+            ventas[idx].pin = document.getElementById('edit-pin').value;  
+              
+            const fCorteInput = document.getElementById('edit-corte').value;
+
+if(fCorteInput){
+    const partesC = fCorteInput.split('-');
+    const fC = new Date(partesC[0], partesC[1]-1, partesC[2], 12, 0, 0);
+
+    ventas[idx].fecha_corte_timestamp = fC.getTime();
+    ventas[idx].fecha_corte = formatFechaLarga(fC);
+}  
+
+const fInicioInput = document.getElementById('edit-inicio').value;
+
+if(fInicioInput){
+    const partesI = fInicioInput.split('-');
+    const fI = new Date(partesI[0], partesI[1]-1, partesI[2], 12, 0, 0);
+
+    ventas[idx].fecha_inicio_timestamp = fI.getTime();
+    ventas[idx].fecha_inicio = formatFechaLarga(fI);
+}
+              
+            localStorage.setItem('streamvault_ventas', JSON.stringify(ventas));  
+            cerrarModal('modal-editar');   
+            cargarTablaVentas(); // RECARGA INMEDIATA  
+            actualizarUI();  
+        }  
+  
+        function actualizarUI() {  
+            document.getElementById('stat-disponibles').innerText = inventario.length;  
+            const hoy = new Date();  
+            hoy.setHours(0,0,0,0);  
+            document.getElementById('stat-vendidas').innerText = ventas.filter(v => new Date(v.fecha_corte_timestamp) >= hoy).length;  
+            document.getElementById('stat-vencidas').innerText = ventas.filter(v => new Date(v.fecha_corte_timestamp) < hoy).length;  
+        }  
+  
+        function borrarInv(idx) { if(confirm("¿Borrar?")) { inventario.splice(idx, 1); localStorage.setItem('streamvault_inventario', JSON.stringify(inventario)); cargarInventarioPlataformas(); actualizarUI(); } }  
+  
+        function cargarTablaVencimientos() {  
+  
+    const cont = document.getElementById('lista-vencimientos');  
+  
+    const vencidos = ventas.filter(v => {  
+        const est = calcularSemaforo(v.fecha_corte_timestamp);  
+        return est.class !== 'active';  
+    });  
+  
+    if(vencidos.length === 0) {  
+        cont.innerHTML = '<p style="color:var(--text-dim); text-align:center;">Todo al día.</p>';  
+        return;  
+    }  
+  
+    cont.innerHTML = `  
+    <div class="platform-sections-container">  
+        ${vencidos.map(v => {  
+  
+            const est = calcularSemaforo(v.fecha_corte_timestamp);  
+  
+            return `  
+            <div class="account-card">  
+  <div class="platform-title" style="margin-bottom:10px;">
+    <div class="platform-icon ${getIconClass(v.tipo)}">
+        ${v.tipo[0]}
+    </div>
+    ${v.tipo}
+</div>
+                <div class="acc-info-row">  
+                    <span class="acc-label">Correo:</span>  
+                    <span class="acc-value">${v.correo}</span>  
+                </div>  
+  
+                <div class="acc-info-row">  
+                    <span class="acc-label">Pass:</span>  
+                    <span class="acc-value">${v.pass}</span>  
+                </div>  
+  
+                <div class="acc-info-row">  
+                    <span class="acc-label">Perfil:</span>  
+                    <span class="acc-value">${v.perfil}</span>  
+                </div>  
+  
+                <div class="acc-info-row">  
+                    <span class="acc-label">PIN:</span>  
+                    <span class="acc-value">${v.pin}</span>  
+                </div>  
+  
+                <div class="acc-info-row">  
+                    <span class="acc-label">Cliente:</span>  
+                    <span class="acc-value">${v.cliente}</span>  
+                </div>  
+  
+                <div class="acc-info-row">  
+                    <span class="acc-label">Fecha Corte:</span>  
+                    <span class="acc-value">${v.fecha_corte}</span>  
+                </div>  
+  
+                <div class="acc-info-row">  
+                    <span class="acc-label">Estado:</span>  
+                    <span class="status-badge ${est.class}">  
+                        ${est.text}  
+                    </span>  
+                </div>  
+  
+                <div class="acc-info-row">  
+                    <span class="acc-label">Días restantes:</span>  
+                    <span class="acc-value">${est.dias} días</span>  
+<div class="acc-actions">  
+  
+    <button class="btn-sm btn-sm-renew"  
+        onclick="enviarWhatsappCobro(${v.id_venta})">  
+        <span class="material-icons-round">chat</span>  
+        WhatsApp  
+    </button>  
+  
+    <button class="btn-sm btn-sm-edit"  
+        onclick="copiarMensajeCobro(${v.id_venta})">  
+        <span class="material-icons-round">content_copy</span>  
+        Copiar aviso  
+    </button>  
+  
+</div>  
+                </div>  
+  
+            </div>  
+            `;  
+  
+        }).join('')}  
+    </div>`;  
+}  
+function generarMensajeCobro(v){  
+  
+return `*AVISO DE COBRO ${v.tipo.toUpperCase()}*  
+  
+Tu servicio asociado al correo:  
+📧 ${v.correo}  
+👤 *Perfil:* ${v.perfil}  
+  
+Vence el día: *${v.fecha_corte}*.  
+  
+Quedamos atentos a tu renovación. 🟢`;  
+  
+}  
+function copiarMensajeCobro(idVenta){  
+  
+const v = ventas.find(x => x.id_venta === idVenta);  
+  
+if(!v) return;  
+  
+navigator.clipboard.writeText(generarMensajeCobro(v));  
+  
+alert("Mensaje de cobro copiado");  
+  
+}  
+function enviarWhatsappCobro(idVenta){  
+  
+const v = ventas.find(x => x.id_venta === idVenta);  
+  
+if(!v) return;  
+  
+// limpiar número  
+let telefono = v.contacto || "";  
+  
+// eliminar todo excepto números  
+telefono = telefono.replace(/\D/g, "");  
+  
+// si empieza en 0 lo quitamos  
+if(telefono.startsWith("0")){  
+telefono = telefono.substring(1);  
+}  
+  
+// si no tiene código país agregar 57 (puedes cambiarlo)  
+if(telefono.length === 10){  
+telefono = "57" + telefono;  
+}  
+  
+const mensaje = encodeURIComponent(generarMensajeCobro(v));  
+  
+window.open(`https://wa.me/${telefono}?text=${mensaje}`, "_blank");  
+  
+}  
+function filtrarPorFecha(){  
+  
+const fechaSeleccionada =  
+document.getElementById("filtroFecha").value;  
+  
+if(!fechaSeleccionada){  
+  
+cargarTablaVencimientos();  
+return;  
+  
+}  
+  
+const filtrados = ventas.filter(v =>{  
+  
+return v.fecha_corte === fechaSeleccionada;  
+  
+});  
+  
+renderVencimientos(filtrados);  
+  
+}  
+function buscarVencimientos(){  
+  
+const texto =  
+document.getElementById("buscadorGeneral")  
+.value.toLowerCase();  
+  
+if(!texto){  
+  
+cargarTablaVencimientos();  
+return;  
+  
+}  
+  
+const resultados = ventas.filter(v =>  
+  
+(v.correo || "").toLowerCase().includes(texto) ||  
+  
+(v.cliente || "").toLowerCase().includes(texto) ||  
+  
+(v.perfil || "").toLowerCase().includes(texto) ||  
+  
+(v.pin || "").toLowerCase().includes(texto) ||  
+  
+(v.tipo || "").toLowerCase().includes(texto)  
+  
+);  
+  
+renderVencimientos(resultados);  
+  
+}  
+function crearTarjetaVencimiento(v){  
+  
+const contenedor =  
+document.getElementById("lista-vencimientos");  
+  
+const est =  
+calcularSemaforo(v.fecha_corte_timestamp);  
+  
+contenedor.innerHTML += `  
+  
+<div class="account-card">  
+  
+<div class="platform-title">  
+${v.plataforma || v.tipo || "SERVICIO"}  
+</div>  
+  
+<div><b>Correo:</b> ${v.correo}</div>  
+<div><b>Perfil:</b> ${v.perfil}</div>  
+<div><b>Cliente:</b> ${v.cliente}</div> 
+<div>${formatFechaLarga(new Date(v.fecha_inicio_timestamp))}</div> 
+<div>${formatFechaLarga(new Date(v.fecha_corte_timestamp))}</div>  
+  
+<div class="status-badge ${est.class}">  
+${est.text}  
+</div>  
+  
+</div>  
+  
+`;  
+  
+}  
+  
+  
+function renderVencimientos(lista){  
+  
+const contenedor =  
+document.getElementById("lista-vencimientos");  
+  
+contenedor.innerHTML = "";  
+  
+lista.forEach(v=>{  
+  
+crearTarjetaVencimiento(v);  
+  
+});  
+  
+}  
+const CLOUD_DB = {};  
+   
+  async function generarPinSync(){
+
+const pin = Math.floor(1000 + Math.random() * 9000).toString();
+
+await db.collection("sync").doc(pin).set({
+    inventario: inventario,
+    ventas: ventas,
+    fecha: Date.now()
+});
+
+document.getElementById("pinSyncInput").value = pin;
+
+alert("PIN generado: " + pin);
+
+} 
+
+async function recibirDatosSync(){
+
+const pin = document.getElementById("pinSyncInput").value;
+
+const doc = await db.collection("sync").doc(pin).get();
+
+if(!doc.exists){
+    alert("PIN inválido");
+    return;
+}
+
+const data = doc.data();
+
+inventario = data.inventario || [];
+ventas = data.ventas || [];
+
+localStorage.setItem('streamvault_inventario', JSON.stringify(inventario));
+localStorage.setItem('streamvault_ventas', JSON.stringify(ventas));
+
+actualizarUI();
+cargarInventarioPlataformas();
+cargarTablaVentas();
+
+alert("Datos sincronizados correctamente 🔥");
+
+}
+   
+    </script>
+</body>
+</html>
+</body>  
+</html>  
